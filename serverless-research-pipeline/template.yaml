@@ -1,0 +1,57 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Serverless pipeline that validates and cleans geological research CSVs landing in S3.
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 60
+    MemorySize: 512
+
+Resources:
+  ResearchDataBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "${AWS::StackName}-data-${AWS::AccountId}"
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  ProcessingFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: src.lambda_handler.lambda_handler
+      Environment:
+        Variables:
+          RAW_PREFIX: raw/
+          PROCESSED_PREFIX: processed/
+          REJECTED_PREFIX: rejected/
+      Policies:
+        - S3CrudPolicy:
+            BucketName: !Sub "${AWS::StackName}-data-${AWS::AccountId}"
+      Events:
+        RawUpload:
+          Type: S3
+          Properties:
+            Bucket: !Ref ResearchDataBucket
+            Events: s3:ObjectCreated:*
+            Filter:
+              S3Key:
+                Rules:
+                  - Name: prefix
+                    Value: raw/
+                  - Name: suffix
+                    Value: .csv
+
+Outputs:
+  BucketName:
+    Value: !Ref ResearchDataBucket
+  FunctionName:
+    Value: !Ref ProcessingFunction

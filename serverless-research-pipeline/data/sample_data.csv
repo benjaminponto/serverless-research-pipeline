@@ -1,0 +1,9 @@
+sample_id,site_name,latitude,longitude,depth_m,rock_type,collection_date
+gs-001,Mesabi Range,47.5231,-92.6670,12.5,Granite,2026-03-14
+GS-002,Mesabi Range,47.5240,-92.6655,30,  Basalt ,03/15/2026
+GS-003,Duluth Complex,46.7867,-92.1005,45.2,Gabbro,2026-03-16
+GS-004,Duluth Complex,95.0000,-92.1010,10,Gabbro,2026-03-16
+GS-005,Vermilion District,47.8330,-91.9500,-5,Schist,2026-03-17
+GS-003,Duluth Complex,46.7870,-92.1002,50,Gabbro,2026-03-18
+GS-006,Vermilion District,47.8335,-91.9490,abc,Quartzite,2026-03-19
+GS-007,,47.8340,-91.9480,20,Gneiss,not-a-date
